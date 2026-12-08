@@ -86,7 +86,7 @@ export const PublicationSection = ({ isVisible = true }: PublicationSectionProps
       {/* View More */}
       <div className="flex justify-end mb-8">
         <Link
-          to="/publication"
+          to="/research?tab=publications"
           onClick={handleScrollToTop}
           className="flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors uppercase tracking-wider"
         >

@@ -7,6 +7,7 @@ import { ExternalLink, GraduationCap, Briefcase } from 'lucide-react';
 import professorImage from '@/assets/professor.jpg';
 import hwang from '@/assets/hwang.jpg';
 import kim from '@/assets/kim.jpg';
+import mjp from '@/assets/MJP.jpg';
 
 interface MemberProps {
   name: string;
@@ -35,7 +36,9 @@ const professor = {
 
 const currentMembers: MemberProps[] = [
   { name: 'Yeong-In Kim (Lab Manager)', role: 'Integrated M.S. & Ph.D. student', email: 'yeonginkim1325@korea.ac.kr', researchField: '2D Materials and Devices & Emerging Computing Architecture', image: kim},
-  { name: 'Gyeong-Hun Hwang', role: 'Integrated M.S. & Ph.D. student', email: 'ghhwang12@korea.ac.kr', researchField: 'Oxide Semiconductor & Ferroelectric Devices', image: hwang},
+  { name: 'Gyeong-Hun Hwang', role: 'Integrated M.S. & Ph.D. student', email: 'ghhwang12@korea.ac.kr', researchField: 'Oxide Semiconductor & Co-Packaged Optics', image: hwang},
+  { name: 'Min-Jae Park', role: 'Undergraduate Researcher', email: 'desisac@korea.ac.kr', researchField: '2D Materials and Devices & Low-k Dielectric Materials', image: mjp},
+  { name: 'Woohyun Kim', role: 'Undergraduate Researcher', email: 'manyboy08@naver.com', researchField: 'Probabilistic Computing'}, // 사진 받으면 image 추가
 ];
 
 const alumni: MemberProps[] = [
@@ -220,7 +223,8 @@ const Members = () => {
           <div className="section-container">
             {/* Section Title */}
             <h2 className="text-3xl font-bold text-black text-center mb-10 animate-fade-in">Current Members</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {/* 한 줄에 2명씩 (큰 화면에서 카드가 너무 넓어지지 않도록 가운데 정렬 + 최대 폭 제한) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
               {currentMembers.map((member) => (
                 <MemberCard key={member.name} {...member} />
               ))}

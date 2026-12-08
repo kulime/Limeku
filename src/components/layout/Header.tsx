@@ -24,13 +24,11 @@ const navItems: NavItem[] = [
     label: 'RESEARCH', 
     path: '/research',
     subItems: [
-      { label: 'AI Hardware', tab: 'ai-hardware' },
-      { label: '3D Integration', tab: '3d-integration' },
-      { label: 'Bio-inspired\nElectronics', tab: 'bio-electronics' },
+      { label: 'Topics', tab: 'topics' },
+      { label: 'Publications', tab: 'publications' },
+      { label: 'Conferences', tab: 'conferences' },
+      { label: 'Patents', tab: 'patents' },
     ]
-  },
-  { 
-    label: 'PUBLICATION', path: '/publication',
   },
   { 
     label: 'BOARD', 
@@ -94,20 +92,18 @@ export const Header = () => {
       <div className="section-container">
         <nav className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link 
-            to="/" 
+          {/* 로고: 상단(어두운 배경)에서는 흰 글자, 스크롤 후(흰 배경)에서는 원래 색 */}
+          <Link
+            to="/"
             onClick={handleNavClick}
-            className={cn(
-              'flex items-center gap-3 text-2xl font-bold tracking-tighter transition-colors',
-              textColor
-            )}
+            className="flex items-center"
+            aria-label="LIME Lab home"
           >
-            <img 
-              src="/logo.png" 
-              alt="LIME logo" 
-              className="h-9 w-9 object-contain"
+            <img
+              src={isScrolled ? '/lime-logo.png' : '/lime-logo-white.png'}
+              alt="LIME"
+              className="h-10 w-auto object-contain"
             />
-            LIME
           </Link>
 
           {/* Desktop Navigation */}

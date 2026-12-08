@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Layout } from '@/components/layout/Layout';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useInView } from '@/hooks/useInView';
+import { AuthorList } from './AuthorList';
 import batio3 from '@/assets/batio3.jpg';
 import m3d from '@/assets/m3d.png';
 import reconfig from '@/assets/reconfig.jpg';
@@ -401,13 +399,7 @@ const journalPublications: Publication[] = [
     },
 ];
 
-const sections = [
-  { id: 'highlights', label: '' },
-  { id: 'journal', label: 'Journal' },
-];
-
-const Publication = () => {
-  const [searchParams] = useSearchParams();
+export const PublicationContent = () => {
   const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const [journalRef, journalInView] = useInView<HTMLDivElement>({ threshold: 0.03 });
@@ -425,35 +417,8 @@ const Publication = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Scroll to journal section if anchored
-  useEffect(() => {
-    const tab = searchParams.get('tab');
-    if (tab === 'journal') {
-      setTimeout(() => {
-        document.getElementById('journal')?.scrollIntoView({ behavior: 'smooth' });
-      }, 300);
-    }
-  }, [searchParams]);
-
   return (
-    <Layout>
-      {/* Page Header with Hero Background */}
-      <PageHeader title="Publication" subtitle="Selected research publications from LIME Lab" />
-
-      {/* Sub-tab bar — Journal only */}
-      <section className="sub-tab-bar border-b border-border sticky top-20 z-40">
-        <div className="section-container">
-          <div className="flex justify-center gap-8 md:gap-12">
-            <button
-              onClick={() => document.getElementById('journal')?.scrollIntoView({ behavior: 'smooth' })}
-              className="sub-tab-button active"
-            >
-              Publication
-            </button>
-          </div>
-        </div>
-      </section>
-
+    <>
       {/* Highlights Section */}
         <section className="section-padding-tight bg-background animate-fade-in">
           <div className="section-container">
@@ -572,56 +537,7 @@ const Publication = () => {
                   <div className="flex-1">
                     <h3 className="font-medium mb-2 group-hover:text-accent transition-colors">{pub.title}</h3>
                     <p className="text-sm text-muted-foreground mb-2">
-                      {(() => {
-                        // 1. 스타일별로 이름을 분류합니다.
-                        const primaryName = 'Min-Kyu Song'; // 밑줄 + 볼드 대상
-                        const otherTargetNames = [
-                          'Gyeong-Hun Hwang',
-                          'Yeong-In Kim',
-                          'Jinjin Kim' // 새로 추가될 이름들
-                        ];
-
-                        // 모든 타겟 이름을 합쳐서 정규식 패턴을 만듭니다.
-                        const allTargets = [primaryName, ...otherTargetNames];
-                        const pattern = new RegExp(`(${allTargets.join('|')})([\\*†]?)`, 'g');
-
-                        return pub.authors.split(pattern).map((part, i) => {
-                          const isPrimary = part === primaryName;
-                          const isOtherTarget = otherTargetNames.includes(part);
-                          const isSymbol = part === '*' || part === '†';
-
-                          // A. 메인 교수님 성함 (볼드 + 밑줄)
-                          if (isPrimary) {
-                            return (
-                              <span key={i} className="font-bold underline text-foreground">
-                                {part}
-                              </span>
-                            );
-                          }
-
-                          // B. 기타 타겟 연구원 (볼드만 적용)
-                          if (isOtherTarget) {
-                            return (
-                              <span key={i} className="font-bold text-foreground">
-                                {part}
-                              </span>
-                            );
-                          }
-
-                          // C. 성함 바로 뒤에 붙는 특수기호(*, †) 처리
-                          if (isSymbol && i > 0) {
-                            const prevPart = pub.authors.split(pattern)[i - 1];
-                            if (prevPart === primaryName) {
-                              return <span key={i} className="font-bold underline text-foreground">{part}</span>;
-                            }
-                            if (otherTargetNames.includes(prevPart)) {
-                              return <span key={i} className="font-bold text-foreground">{part}</span>;
-                            }
-                          }
-
-                          return <span key={i}>{part}</span>;
-                        });
-                      })()}
+                      <AuthorList authors={pub.authors} />
                     </p>
                     <p className="text-sm group-hover:text-accent transition-colors">
                       <span className="font-bold italic">{pub.journal}</span>
@@ -633,8 +549,6 @@ const Publication = () => {
             </div>
           </div>
         </section>
-    </Layout>
+    </>
   );
 };
-
-export default Publication;

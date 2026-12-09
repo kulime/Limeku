@@ -8,6 +8,7 @@ import professorImage from '@/assets/professor.jpg';
 import hwang from '@/assets/hwang.jpg';
 import kim from '@/assets/kim.jpg';
 import mjp from '@/assets/MJP.jpg';
+import whk from '@/assets/Woohyun Kim.jpg';
 
 interface MemberProps {
   name: string;
@@ -38,7 +39,7 @@ const currentMembers: MemberProps[] = [
   { name: 'Yeong-In Kim (Lab Manager)', role: 'Integrated M.S. & Ph.D. student', email: 'yeonginkim1325@korea.ac.kr', researchField: '2D Materials and Devices & Emerging Computing Architecture', image: kim},
   { name: 'Gyeong-Hun Hwang', role: 'Integrated M.S. & Ph.D. student', email: 'ghhwang12@korea.ac.kr', researchField: 'Oxide Semiconductor & Co-Packaged Optics', image: hwang},
   { name: 'Min-Jae Park', role: 'Undergraduate Researcher', email: 'desisac@korea.ac.kr', researchField: '2D Materials and Devices & Low-k Dielectric Materials', image: mjp},
-  { name: 'Woohyun Kim', role: 'Undergraduate Researcher', email: 'manyboy08@naver.com', researchField: 'Probabilistic Computing'}, // 사진 받으면 image 추가
+  { name: 'Woohyun Kim', role: 'Undergraduate Researcher', email: 'fewboy08@korea.ac.kr', image: whk},
 ];
 
 const alumni: MemberProps[] = [

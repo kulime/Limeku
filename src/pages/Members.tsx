@@ -38,7 +38,7 @@ const professor = {
 const currentMembers: MemberProps[] = [
   { name: 'Yeong-In Kim (Lab Manager)', role: 'Integrated M.S. & Ph.D. student', email: 'yeonginkim1325@korea.ac.kr', researchField: '2D Materials and Devices & Emerging Computing Architecture', image: kim},
   { name: 'Gyeong-Hun Hwang', role: 'Integrated M.S. & Ph.D. student', email: 'ghhwang12@korea.ac.kr', researchField: 'Oxide Semiconductor & Co-Packaged Optics', image: hwang},
-  { name: 'Min-Jae Park', role: 'Undergraduate Researcher', email: 'desisac@korea.ac.kr', researchField: '2D Materials and Devices & Low-k Dielectric Materials', image: mjp},
+  { name: 'Minjae Park', role: 'Undergraduate Researcher', email: 'desisac@korea.ac.kr', researchField: '2D Materials and Devices & Low-k Dielectric Materials', image: mjp},
   { name: 'Woohyun Kim', role: 'Undergraduate Researcher', email: 'fewboy08@korea.ac.kr', image: whk},
 ];
 

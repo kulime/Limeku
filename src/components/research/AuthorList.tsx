@@ -9,7 +9,7 @@ const otherTargetNames = [
   'Gyeong-Hun Hwang',
   'Yeong-In Kim',
   'Jinjin Kim',
-  'Min-Jae Park',
+  'Minjae Park',
   'Woohyun Kim',
 ];
 
